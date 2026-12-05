@@ -13,14 +13,13 @@ MonoBehaviour:
   m_Name: Default Material Palette
   m_EditorClassIdentifier: 
   array:
-  - {fileID: 2100000, guid: 4f06c31ab5c35e745ad6de1c9fc92ee3, type: 2}
   - {fileID: 2100000, guid: f1823e51fbdec424da5bedc97efb3477, type: 2}
+  - {fileID: 2100000, guid: 86435f54ec40c5643b3267d7a6caf88c, type: 2}
   - {fileID: 2100000, guid: 15a60c8d1c85459489a4a110a6000a2a, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 73c7aa358c0baa644aa5931bdb7b76fa, type: 2}
+  - {fileID: 2100000, guid: 4f06c31ab5c35e745ad6de1c9fc92ee3, type: 2}
+  - {fileID: 2100000, guid: e098905abb73aad4e9ef20578825d947, type: 2}
+  - {fileID: 2100000, guid: 5d55583f2c1fc8f48bbd468c065ff54a, type: 2}
+  - {fileID: 2100000, guid: 8552264c6b4ac1c409490b8c027b943a, type: 2}
+  - {fileID: 2100000, guid: e3713db0ca546284a92d0b7002e8456c, type: 2}
+  - {fileID: 2100000, guid: 36f64127933b815499da47baa5af9f21, type: 2}
