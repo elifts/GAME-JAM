@@ -49,18 +49,19 @@ public class movement : MonoBehaviour
     {
         walking();
         rotating();
+        
     }
 
     public void walking()
     {
-        rigid.MovePosition(rigid.position + transform.forward * M_Move.y * speed * Time.deltaTime);
-        rigid.MovePosition(rigid.position + transform.right * M_Move.x * speed * Time.deltaTime);
+        rigid.MovePosition(rigid.position + transform.forward * M_Move.y * speed * Time.fixedDeltaTime);
+        rigid.MovePosition(rigid.position + transform.right * M_Move.x * speed * Time.fixedDeltaTime);
     }
 
     private void rotating()
     {
 
-        float rotatingAmount = M_Look.x * RotateSpeed * Time.deltaTime;
+        float rotatingAmount = M_Look.x * RotateSpeed * Time.fixedDeltaTime;
         Quaternion deltaRotation = Quaternion.Euler(0, rotatingAmount, 0);
         rigid.MoveRotation(rigid.rotation * deltaRotation);
 

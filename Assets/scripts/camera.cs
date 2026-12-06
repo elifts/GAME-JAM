@@ -47,8 +47,8 @@ public class camera : MonoBehaviour
     private void rotating()
     {
 
-        float rotatingAmount = M_Look.y * RotateSpeed * Time.deltaTime;
-        Mathf.Clamp(rotatingAmount, -90, 90);
+        float rotatingAmount = M_Look.y * RotateSpeed * Time.fixedDeltaTime;
+        Mathf.Clamp(rotatingAmount, 90, -90);
         transform.Rotate(-rotatingAmount, 0, 0, Space.Self);
 
     }

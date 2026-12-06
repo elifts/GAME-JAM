@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class player : MonoBehaviour
 {
     public InputActionAsset InputActions;
-    private InputAction clickAT;
+    public InputAction clickAT;
     public Ray ray;
     public float distance;
     public LayerMask mask;
@@ -40,7 +40,7 @@ public class player : MonoBehaviour
         {
             coal++;
             clicking = true;
-        }else if(clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Furnace" && !clicking) {
+        }else if(clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Furnace" && !clicking && coal > 0) {
             coal--;
             clicking = true;
         }
