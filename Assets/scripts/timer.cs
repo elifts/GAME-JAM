@@ -10,7 +10,7 @@ public class timer : MonoBehaviour
     {
         rotation -= 0.002f;
 
-        rotation = Mathf.Clamp(rotation, -45f, maxrot);
+        rotation = Mathf.Clamp(rotation, -35f, maxrot);
 
         transform.localRotation = Quaternion.Euler(0, 0, rotation);
     }
@@ -19,7 +19,7 @@ public class timer : MonoBehaviour
     {
         rotation += 9f;
 
-        rotation = Mathf.Clamp(rotation, -45f, maxrot);
+        rotation = Mathf.Clamp(rotation, -12.5f, maxrot);
 
         transform.localRotation = Quaternion.Euler(0, 0, rotation);
     }
