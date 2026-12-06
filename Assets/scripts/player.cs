@@ -10,6 +10,7 @@ public class player : MonoBehaviour
     public LayerMask mask;
     public int coal;
     public bool clicking;
+    public timer clockscript;
 
     private void OnEnable()
     {
@@ -43,6 +44,7 @@ public class player : MonoBehaviour
         }else if(clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Furnace" && !clicking && coal > 0) {
             coal--;
             clicking = true;
+            clockscript.max();
         }
         if (!clickAT.IsPressed())
         {

@@ -47,9 +47,12 @@ public class camera : MonoBehaviour
     private void rotating()
     {
 
-        float rotatingAmount = M_Look.y * RotateSpeed * Time.fixedDeltaTime;
-        Mathf.Clamp(rotatingAmount, 90, -90);
-        transform.Rotate(-rotatingAmount, 0, 0, Space.Self);
+        float x = transform.localEulerAngles.x;
+        x = x > 180 ? x - 360 : x;
+
+        x = Mathf.Clamp(x - M_Look.y * RotateSpeed * Time.fixedDeltaTime, -90, 90);
+
+        transform.localRotation = Quaternion.Euler(x, 0, 0);
 
     }
 }

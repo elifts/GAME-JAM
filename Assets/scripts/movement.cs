@@ -49,6 +49,7 @@ public class movement : MonoBehaviour
     {
         walking();
         rotating();
+        rigid.linearVelocity = new Vector3(0, 0, 0);
         
     }
 
