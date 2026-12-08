@@ -16,6 +16,7 @@ public class player : MonoBehaviour
     public waterPuzzel waterPuzzel;
     public string holding;
     public Animator Keyanima;
+    public Animator LockBozanima;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -65,20 +66,37 @@ public class player : MonoBehaviour
             clicking = true;
             lightsccriol.hit = HitInfo.collider.gameObject;
             lightsccriol.butonpress();
-        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Bucket" && !clicking)
+        } 
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Bucket" && !clicking)
         {
             clicking = true;
             holding = "Bucket"; //why did i do this     i understand now
-        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking)
+        } 
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking)
         {
             clicking = true;
             waterPuzzel.fill();
-        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Key" && !clicking)
+        } 
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Key" && !clicking)
         {
             holding = "Key";
-        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "lock" && !clicking && holding == "Key")
+            clicking = true;
+        } 
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "lock" && !clicking && holding == "Key")
         {
-            
+            LockBozanima.SetBool("unlock", true);
+            Keyanima.SetBool("unlock", true);
+            clicking = true;
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "bigboyhand" && !clicking)
+        {
+            HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15,0));
+            clicking = true;
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "smolhand" && !clicking)
+        {
+            clicking = true;
+            HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15, 0));
         }
         if (!clickAT.IsPressed())
         {
