@@ -13,6 +13,9 @@ public class player : MonoBehaviour
     public timer clockscript;
     public Arrow_puzzle arrowscrip;
     public Light_puzzel lightsccriol;
+    public waterPuzzel waterPuzzel;
+    public string holding;
+    public Animator Keyanima;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -42,12 +45,14 @@ public class player : MonoBehaviour
         {
             coal++;
             clicking = true;
+            holding = "coal";
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Furnace" && !clicking && coal > 0)
         {
             coal--;
             clicking = true;
             clockscript.max();
+            holding = null;
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "ArrowLeft" && !clicking || clickAT.IsPressed() && HitInfo.collider.gameObject.name == "ArrowUp" && !clicking || clickAT.IsPressed() && HitInfo.collider.gameObject.name == "ArrowRight" && !clicking || clickAT.IsPressed() && HitInfo.collider.gameObject.name == "ArrowDown" && !clicking)
         {
@@ -60,11 +65,25 @@ public class player : MonoBehaviour
             clicking = true;
             lightsccriol.hit = HitInfo.collider.gameObject;
             lightsccriol.butonpress();
+        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Bucket" && !clicking)
+        {
+            clicking = true;
+            holding = "Bucket"; //why did i do this     i understand now
+        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking)
+        {
+            clicking = true;
+            waterPuzzel.fill();
+        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Key" && !clicking)
+        {
+            holding = "Key";
+        } else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "lock" && !clicking && holding == "Key")
+        {
+            
         }
         if (!clickAT.IsPressed())
         {
             clicking = false;
         }
-        
+        waterPuzzel.holding = holding;
     }
 }
