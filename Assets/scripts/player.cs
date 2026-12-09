@@ -17,6 +17,7 @@ public class player : MonoBehaviour
     public string holding;
     public Animator Keyanima;
     public Animator LockBozanima;
+    public spinmaniager spinmager;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -97,6 +98,10 @@ public class player : MonoBehaviour
         {
             clicking = true;
             HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15, 0));
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name[..^2] == "Pipe" && !clicking)
+        {
+            spinmager.OnClick(HitInfo.collider.gameObject);
         }
         if (!clickAT.IsPressed())
         {
