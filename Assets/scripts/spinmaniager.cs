@@ -3,7 +3,9 @@ using UnityEngine;
 public class spinmaniager : MonoBehaviour
 {
     public GameObject[] spinssssarray;
-    public spin[] spinarray;
+    private spin[] spinarray;
+    public float correnctangleadd;
+    public GameObject deleteTheObjectThing;
     public int correct;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,10 +24,15 @@ public class spinmaniager : MonoBehaviour
         correct = 0;
         foreach (spin spin in spinarray)
         {
-            if(spin.correctangle == spin.transform.rotation.z)
+            if (spin.AmIAtTheCorrectAngleOrNot)
             {
                 correct++;
             }
+            
+        }
+        if(correct == 22)
+        {
+            Destroy(deleteTheObjectThing);
         }
     }
 

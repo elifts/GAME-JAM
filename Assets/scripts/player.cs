@@ -16,8 +16,10 @@ public class player : MonoBehaviour
     public waterPuzzel waterPuzzel;
     public string holding;
     public Animator Keyanima;
-    public Animator LockBozanima;
+    public Animator gurage;
+    public Animator gurage2;
     public spinmaniager spinmager;
+    public mirrorPuzzel[] mirrorPuzzell;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -83,9 +85,11 @@ public class player : MonoBehaviour
             holding = "Key";
             clicking = true;
         } 
-        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "lock" && !clicking && holding == "Key")
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "pipers" && !clicking && holding == "Key")
         {
-            LockBozanima.SetBool("unlock", true);
+            Destroy(HitInfo.collider.gameObject.GetComponent<BoxCollider>());
+            gurage.SetBool("unlock", true);
+            gurage2.SetBool("unlock", true);
             Keyanima.SetBool("unlock", true);
             clicking = true;
         }
@@ -102,6 +106,17 @@ public class player : MonoBehaviour
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name[..^2] == "Pipe" && !clicking)
         {
             spinmager.OnClick(HitInfo.collider.gameObject);
+            clicking = true;
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name[..^2] == "butttttton" && !clicking)
+        {
+            for (int i = 0; i < mirrorPuzzell.Length; i++)
+            {
+                mirrorPuzzell[i].hits(HitInfo.collider.gameObject);
+                Debug.Log(i);
+            }
+                
+            clicking = true;
         }
         if (!clickAT.IsPressed())
         {
