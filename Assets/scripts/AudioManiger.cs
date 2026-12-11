@@ -16,11 +16,12 @@ public class AudioManiger : MonoBehaviour
             s.source.volume = s.volume;
             s.source.pitch = s.pitch; 
         }
+        Play("Storm");
     }
 
     public void Play(string name)
     {
-        Sound s = Array.Find(sounds, sound => sound.clip.name == name);
+        Sound s = Array.Find(sounds, sound => sound.name == name);
         s.source.Play();
     }
 }

@@ -20,6 +20,10 @@ public class player : MonoBehaviour
     public Animator gurage2;
     public spinmaniager spinmager;
     public mirrorPuzzel[] mirrorPuzzell;
+    public Animator lockbox;
+    public Animator lockbox1;
+    public clockpuzzel colldpuzel;
+    public timer clocktimer;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -74,6 +78,7 @@ public class player : MonoBehaviour
         {
             clicking = true;
             holding = "Bucket"; //why did i do this     i understand now
+            
         } 
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking)
         {
@@ -84,6 +89,7 @@ public class player : MonoBehaviour
         {
             holding = "Key";
             clicking = true;
+            
         } 
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "pipers" && !clicking && holding == "Key")
         {
@@ -96,11 +102,13 @@ public class player : MonoBehaviour
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "bigboyhand" && !clicking)
         {
             HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15,0));
+            colldpuzel.bighand();
             clicking = true;
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "smolhand" && !clicking)
         {
             clicking = true;
+            colldpuzel.smolhand();
             HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15, 0));
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name[..^2] == "Pipe" && !clicking)
@@ -118,6 +126,27 @@ public class player : MonoBehaviour
                 
             clicking = true;
         }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Key (1)" && !clicking)
+        {
+            holding = "Key (1)";
+            clicking = true;
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "lock" && !clicking && holding == "Key (1)")
+        {
+
+            lockbox.SetBool("unlock", true);
+            lockbox1.SetBool("unlock", true);
+            clicking = true;
+
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "BIGREDBUTTON" && !clicking)
+        {
+
+            clocktimer.increaseLvl();
+            clicking = true;
+
+        }
+
         if (!clickAT.IsPressed())
         {
             clicking = false;

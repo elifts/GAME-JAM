@@ -5,6 +5,11 @@ public class timer : MonoBehaviour
     public int level;
     public float rotation;
     public float maxrot;
+    public float intcrease;
+    public GameObject[] lighton;
+
+    public Animator winner;
+
 
     void Update()
     {
@@ -13,6 +18,28 @@ public class timer : MonoBehaviour
         rotation = Mathf.Clamp(rotation, -35f, maxrot);
 
         transform.localRotation = Quaternion.Euler(0, 0, rotation);
+
+        maxrot = intcrease * level - 35;
+
+        
+    }
+
+    public void increaseLvl()
+    {
+        level++;
+        lightons();
+        if(level == 10)
+        {
+            winner.SetBool("open", true);
+        }
+    }
+
+    public void lightons()
+    {
+        for(int i = 0; i < level + 1; i++)
+        {
+            lighton[i].SetActive(true);
+        }
     }
 
     public void max()

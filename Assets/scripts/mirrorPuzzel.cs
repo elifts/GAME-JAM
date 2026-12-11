@@ -3,15 +3,20 @@ using UnityEngine;
 
 public class mirrorPuzzel : MonoBehaviour
 {
-    public GameObject hill;
+    public mirrorPuzzel otherscript;
     public GameObject[] buttons;
     public Vector3[] rotationss;
     public GameObject laser;
+    public Animator finish;
+    public GameObject hill;
     public GameObject hit;
-    public bool crect;
-    public int correct;
+    public Material glow;
     public int selected;
-    public mirrorPuzzel otherscript;
+    public timer clock;
+    public int correct;
+    public bool crect;
+    public bool last;
+    public bool trig;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,13 +26,16 @@ public class mirrorPuzzel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (otherscript.crect)
+        if (otherscript)
         {
-            laser.SetActive(true);
-        }
-        else
-        {
-            laser.SetActive(false);
+            if (otherscript.crect && hit.activeInHierarchy)
+            {
+                laser.SetActive(true);
+            }
+            else
+            {
+                laser.SetActive(false);
+            }
         }
     }
     public void hits(GameObject hitss)
@@ -60,6 +68,14 @@ public class mirrorPuzzel : MonoBehaviour
         else
         {
             crect = false;
+        }
+        if(laser.activeInHierarchy && crect && last && !trig)
+        {
+            glow.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.007843137255f, 0, 0) * 3.48854f); ;
+            finish.SetBool("open", true);
+            clock.increaseLvl();
+            clock.increaseLvl();
+            trig = true;
         }
     }
 }

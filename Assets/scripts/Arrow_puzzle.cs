@@ -10,6 +10,7 @@ public class Arrow_puzzle : MonoBehaviour
     public Animator ArrowDownAnimation;
     public int[] code;
     public int digit;
+    public timer clock;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -72,6 +73,7 @@ public class Arrow_puzzle : MonoBehaviour
                 ArrowLeftAnimation.SetBool("Sink", true);
                 ArrowUpAnimation.SetBool("Sink", true);
                 ArrowRightAnimation.SetBool("Sink", true);
+                clock.increaseLvl();
             }
         }
         else

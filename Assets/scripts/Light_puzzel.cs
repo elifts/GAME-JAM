@@ -4,6 +4,9 @@ public class Light_puzzel : MonoBehaviour
 {
     public GameObject hit;
     public Animator door;
+    public timer clock;
+    public bool trig;
+
     public Material light1mat;
     public Material light2mat;
     public Material light3mat;
@@ -87,9 +90,12 @@ public class Light_puzzel : MonoBehaviour
         {
             light5mat.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.3960784314f, 0.05490196078f, 0) * 7.416924f);
         }
-        if(lit1 && lit2 && lit3 && lit4 && lit5)
+        if(!trig && lit1 && lit2 && lit3 && lit4 && lit5)
         {
             door.SetBool("open", true);
+            clock.increaseLvl();
+            clock.increaseLvl();
+            trig = true;
         }
     }
 }

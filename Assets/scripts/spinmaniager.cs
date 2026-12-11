@@ -7,6 +7,8 @@ public class spinmaniager : MonoBehaviour
     public float correnctangleadd;
     public GameObject deleteTheObjectThing;
     public int correct;
+    public timer clocktimer;
+    public bool triggered;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +18,7 @@ public class spinmaniager : MonoBehaviour
         {
             spinarray[i] = spinssssarray[i].GetComponent<spin>();
         }
+        clocktimer.lightons();
     }
 
     // Update is called once per frame
@@ -30,9 +33,12 @@ public class spinmaniager : MonoBehaviour
             }
             
         }
-        if(correct == 22)
+        if(correct == 22 && !triggered)
         {
             Destroy(deleteTheObjectThing);
+            clocktimer.increaseLvl();
+            clocktimer.increaseLvl();
+            triggered = true;
         }
     }
 
