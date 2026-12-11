@@ -63,4 +63,5 @@ public class clockpuzzel : MonoBehaviour
             locks = true;
         }
     }
+    
 }

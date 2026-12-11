@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class timer : MonoBehaviour
@@ -7,7 +8,6 @@ public class timer : MonoBehaviour
     public float maxrot;
     public float intcrease;
     public GameObject[] lighton;
-
     public Animator winner;
 
 
@@ -20,7 +20,12 @@ public class timer : MonoBehaviour
         transform.localRotation = Quaternion.Euler(0, 0, rotation);
 
         maxrot = intcrease * level - 35;
-
+        if (level >= 11)
+        {
+            maxrot = float.PositiveInfinity;
+            rotation = rotation + 4;
+            transform.localRotation = Quaternion.Euler(0, 0, rotation);
+        }
         
     }
 
@@ -36,6 +41,10 @@ public class timer : MonoBehaviour
 
     public void lightons()
     {
+        if(level > 10)
+        {
+            return;
+        }
         for(int i = 0; i < level + 1; i++)
         {
             lighton[i].SetActive(true);
@@ -57,5 +66,4 @@ public class timer : MonoBehaviour
         maxrot =+ 18;
     }
 
-    
 }

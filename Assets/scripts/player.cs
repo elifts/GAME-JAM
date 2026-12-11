@@ -133,18 +133,14 @@ public class player : MonoBehaviour
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "lock" && !clicking && holding == "Key (1)")
         {
-
             lockbox.SetBool("unlock", true);
             lockbox1.SetBool("unlock", true);
             clicking = true;
-
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "BIGREDBUTTON" && !clicking)
         {
-
             clocktimer.increaseLvl();
             clicking = true;
-
         }
 
         if (!clickAT.IsPressed())
