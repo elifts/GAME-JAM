@@ -17,6 +17,8 @@ public class ending : MonoBehaviour
     public Material effects;
     public GameObject cursorclick;
     public InputAction clickAT;
+    public text aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,7 +29,7 @@ public class ending : MonoBehaviour
     {
         M_LookAction = InputSystem.actions.FindAction("Look");
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-        StartCoroutine(endss());
+        
         effects.SetFloat("_DitherSpread", 0f);
         effects.SetFloat("_ColourResolution", 99999f);
         UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
@@ -54,6 +56,11 @@ public class ending : MonoBehaviour
         else
         {
             cursorclick.SetActive(false);
+        }
+        if (aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa)
+        {
+            StartCoroutine(endss());
+            aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa = false;
         }
     }
     IEnumerator endss()

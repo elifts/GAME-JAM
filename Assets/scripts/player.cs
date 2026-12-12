@@ -32,6 +32,11 @@ public class player : MonoBehaviour
     public GameObject wrench;
     public GameObject key1obj;
     public GameObject key2obj;
+    public GameObject coals;
+    public GameObject bukets;
+    public GameObject buketss;
+
+    public bool fullbucket;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -82,18 +87,28 @@ public class player : MonoBehaviour
             key2obj.SetActive(true);
         else
             key2obj.SetActive(false);
+
+        if (holding == "coal")
+            coals.SetActive(true);
+        else
+            coals.SetActive(false);
+
+        if (holding == "Bucket")
+            buketss.SetActive(true);
+        else
+            buketss.SetActive(false);
         Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit HitInfo, distance);
         if(HitInfo.collider.gameObject == null)
         {
             Debug.Log("AIR");
         }
-        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Coal" && !clicking && coal < 3)
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Coal" && !clicking)
         {
             coal++;
             clicking = true;
             holding = "coal";
         }
-        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Furnace" && !clicking && coal > 0)
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Furnace" && !clicking && holding == "coal")
         {
             coal--;
             clicking = true;
@@ -118,7 +133,7 @@ public class player : MonoBehaviour
             holding = "Bucket"; //why did i do this     i understand now
             
         } 
-        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking)
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking && fullbucket)
         {
             clicking = true;
             waterPuzzel.fill();
@@ -199,7 +214,12 @@ public class player : MonoBehaviour
             adawdawds.Stop();
             
         }
-        
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "FIX2" && !clicking && holding == "Bucket")
+        {
+            fullbucket = true;
+            bukets.SetActive(true);
+        }
+
 
 
         if (!clickAT.IsPressed())

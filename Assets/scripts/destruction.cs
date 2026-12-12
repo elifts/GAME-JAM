@@ -27,6 +27,9 @@ public class destruction : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        level = sctiptforlvl.level;
+        change = 20f - 0.0001f * Mathf.Pow(level, 5);
+        fixdtchange = ((int)change);
         effects.SetFloat("_DitherSpread", 0.1f);
         effects.SetFloat("_ColourResolution", 8f);
         UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
