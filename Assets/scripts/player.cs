@@ -5,6 +5,8 @@ public class player : MonoBehaviour
 {
     public InputActionAsset InputActions;
     public InputAction clickAT;
+    public InputAction click1;
+    public InputAction click2;
     public Ray ray;
     public float distance;
     public LayerMask mask;
@@ -24,6 +26,12 @@ public class player : MonoBehaviour
     public Animator lockbox1;
     public clockpuzzel colldpuzel;
     public timer clocktimer;
+    public ParticleSystem adawdawd;
+    public AudioSource adawdawds;
+    public GameObject Hammer;
+    public GameObject wrench;
+    public GameObject key1obj;
+    public GameObject key2obj;
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -40,16 +48,46 @@ public class player : MonoBehaviour
     void Start()
     {
         clickAT = InputSystem.actions.FindAction("Attack");
-
+        click1 = InputSystem.actions.FindAction("Previous");
+        click2 = InputSystem.actions.FindAction("Next");
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        
+        if (click1.IsPressed())
+        {
+            holding = "tool1";
+        }else if (click2.IsPressed())
+        {
+            holding = "tool2";
+        }
+
+        if (holding == "tool1")
+            wrench.SetActive(true);
+        else
+            wrench.SetActive(false);
+
+        if (holding == "tool2")
+            Hammer.SetActive(true);
+        else
+            Hammer.SetActive(false);
+
+        if (holding == "Key")
+            key1obj.SetActive(true);
+        else
+            key1obj.SetActive(false);
+
+        if (holding == "Key (1)")
+            key2obj.SetActive(true);
+        else
+            key2obj.SetActive(false);
         Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out RaycastHit HitInfo, distance);
-        Debug.Log(HitInfo.collider.gameObject.name);
-        if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Coal" && !clicking && coal < 3)
+        if(HitInfo.collider.gameObject == null)
+        {
+            Debug.Log("AIR");
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Coal" && !clicking && coal < 3)
         {
             coal++;
             clicking = true;
@@ -142,6 +180,27 @@ public class player : MonoBehaviour
             clocktimer.increaseLvl();
             clicking = true;
         }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "FIX1" && !clicking && holding == "tool1")
+        {
+            HitInfo.collider.gameObject.SetActive(false);
+            adawdawd = HitInfo.collider.gameObject.GetComponentInParent<ParticleSystem>();
+            adawdawd.Stop();
+            clicking = true;
+            adawdawds = HitInfo.collider.gameObject.GetComponentInParent<AudioSource>();
+            adawdawds.Stop();
+        }
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "FIX2" && !clicking && holding == "tool2")
+        {
+            HitInfo.collider.gameObject.SetActive(false);
+            adawdawd = HitInfo.collider.gameObject.GetComponentInParent<ParticleSystem>();
+            adawdawd.Stop();
+            clicking = true;
+            adawdawds = HitInfo.collider.gameObject.GetComponentInParent<AudioSource>();
+            adawdawds.Stop();
+            
+        }
+        
+
 
         if (!clickAT.IsPressed())
         {
