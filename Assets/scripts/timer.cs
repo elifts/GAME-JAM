@@ -37,11 +37,13 @@ public class timer : MonoBehaviour
         float mappedValue = Mathf.Lerp(120, 0, t);
         bangchance2 = (int)mappedValue;
         StartCoroutine(noise());
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = 60;
     }
 
     void Update()
     {
-        rotation -= 0.002f;
+        rotation -= 0.001f;
 
         rotation = Mathf.Clamp(rotation, -35f, maxrot);
 
