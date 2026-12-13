@@ -1726,7 +1726,7 @@ Transform:
   m_GameObject: {fileID: 18503695}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5062184, y: 0.43741488, z: 0.46774384, w: 0.57760453}
-  m_LocalPosition: {x: -0.171, y: 0.355, z: -5.854}
+  m_LocalPosition: {x: -0.171, y: 1.425, z: -5.854}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22466,7 +22466,7 @@ MonoBehaviour:
   randoms: 0
   waterss: {fileID: 520605156}
   speed: 0
-  fillspeed: 0.00003
+  fillspeed: 0.00007
   slowlevel: 0
   maxslowlevel: 0
   sctiptforlvl: {fileID: 667541816}
@@ -42820,10 +42820,10 @@ Light:
   serializedVersion: 11
   m_Type: 0
   m_Color: {r: 1, g: 0.8915094, b: 0.8915094, a: 1}
-  m_Intensity: 15.38
+  m_Intensity: 7.1
   m_Range: 10
-  m_SpotAngle: 32.361584
-  m_InnerSpotAngle: 11.124296
+  m_SpotAngle: 28.696272
+  m_InnerSpotAngle: 0
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -42882,13 +42882,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1057894373}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.68937945, y: 0.51834613, z: 0.15734342, w: 0.48095357}
-  m_LocalPosition: {x: -2.789, y: 2.899, z: -3.834}
+  m_LocalRotation: {x: 0.5479005, y: 0.7551825, z: 0.19325492, w: 0.30357373}
+  m_LocalPosition: {x: -1.865, y: 1.505, z: -3.834}
   m_LocalScale: {x: 0.36770228, y: 1, z: 5.0290575}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 150, y: -55.71399, z: -90}
+  m_LocalEulerAnglesHint: {x: 177.663, y: -42.13098, z: -108.97699}
 --- !u!1 &1059590212 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ca4e58e7dc5fa846965b3048d48be85, type: 3}

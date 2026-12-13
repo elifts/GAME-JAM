@@ -76,7 +76,7 @@ public class timer : MonoBehaviour
             }
             main.clip = mainaudios[goodluckme];
             main.Play();
-            if(goodluckme == 11)
+            if(goodluckme >= 10)
             {
                 audioplayingfor11 = true;
             }
