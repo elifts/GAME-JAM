@@ -155,7 +155,7 @@ public class player : MonoBehaviour
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "bigboyhand" && !clicking)
         {
-            HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15,0));
+            HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 30,0));
             colldpuzel.bighand();
             clicking = true;
         }
@@ -163,7 +163,7 @@ public class player : MonoBehaviour
         {
             clicking = true;
             colldpuzel.smolhand();
-            HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 15, 0));
+            HitInfo.collider.gameObject.transform.Rotate(new Vector3(0, 30, 0));
         }
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name[..^2] == "Pipe" && !clicking)
         {
