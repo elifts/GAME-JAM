@@ -20,6 +20,10 @@ public class mirrorPuzzel : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (last)
+        {
+            glow.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        }
         
     }
 
@@ -71,7 +75,7 @@ public class mirrorPuzzel : MonoBehaviour
         }
         if(laser.activeInHierarchy && crect && last && !trig)
         {
-            glow.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.007843137255f, 0, 0) * 3.48854f); ;
+            glow.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.007843137255f, 0, 0) * 3.48854f);
             finish.SetBool("open", true);
             clock.increaseLvl();
             clock.increaseLvl();

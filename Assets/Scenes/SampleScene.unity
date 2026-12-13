@@ -9726,8 +9726,8 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2b22a867c2dc5d640bb45ad5cb3be217, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.524
+  m_PlayOnAwake: 0
+  m_Volume: 1
   m_Pitch: 3
   Loop: 0
   Mute: 0
@@ -9886,6 +9886,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -149.39
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c9ba876b226d7b147845b62c2a3fb677, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall (3)
@@ -22107,6 +22111,7 @@ MonoBehaviour:
   deathsce:
     m_Handle: 0
   error: {fileID: 1759792767}
+  aaaaaa: 0
 --- !u!4 &368747915
 Transform:
   m_ObjectHideFlags: 0
@@ -29674,6 +29679,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 585e76d5152a22e4185caf790696b685, type: 3}
   goodluckme: 0
   audioplayingfor11: 0
+  mat1: {fileID: 2100000, guid: e40e814ceea46f14d97a7d58ebaddfaf, type: 2}
+  mat2: {fileID: 2100000, guid: f4e658c9aa71ec848b1b1262f0e677af, type: 2}
+  mat3: {fileID: 2100000, guid: 384c670501e77ca478e5ea676614e0cb, type: 2}
+  mat4: {fileID: 2100000, guid: c9ba876b226d7b147845b62c2a3fb677, type: 2}
+  mat5: {fileID: 2100000, guid: ffb953e1e2044f24390c7e25f735bc67, type: 2}
+  mat6: {fileID: 2100000, guid: 41deecb2249eebe4f869bb04d17500c8, type: 2}
+  mat7: {fileID: 2100000, guid: 3111c9a05a5ae3f4faddf9588ca0a6cb, type: 2}
+  err: {fileID: 1517414659}
 --- !u!1 &695490408
 GameObject:
   m_ObjectHideFlags: 0
@@ -38490,6 +38503,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f4e658c9aa71ec848b1b1262f0e677af, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall (1)
@@ -39253,6 +39270,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3111c9a05a5ae3f4faddf9588ca0a6cb, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall (5)
@@ -43672,7 +43693,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2e5770804a5509640853e06c55046caf, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.459
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -46278,6 +46299,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 41deecb2249eebe4f869bb04d17500c8, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall (4)
@@ -60795,6 +60820,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 384c670501e77ca478e5ea676614e0cb, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall (2)
@@ -61278,6 +61307,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e40e814ceea46f14d97a7d58ebaddfaf, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall
@@ -75016,7 +75049,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 61005d2a8cd2546448a83a8fef602c86, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.554
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -86918,6 +86951,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: -1439730007547781893, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ffb953e1e2044f24390c7e25f735bc67, type: 2}
     - target: {fileID: 919132149155446097, guid: 418c6d42b9ea97d4cbff5e4b5421f051, type: 3}
       propertyPath: m_Name
       value: lightWall (6)

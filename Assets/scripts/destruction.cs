@@ -29,6 +29,7 @@ public class destruction : MonoBehaviour
     public float death;
     public Scene deathsce;
     public AudioSource error;
+    public bool aaaaaa;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,6 +51,7 @@ public class destruction : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        level = sctiptforlvl.level;
         speed = 0;
         for (int i = 0; i < 4; i++)
         {
@@ -72,7 +74,14 @@ public class destruction : MonoBehaviour
             SceneManager.LoadScene(4);
         }
         
-        level = sctiptforlvl.level;
+        
+        if(level > 10 && !aaaaaa)
+        {
+            fillspeed = fillspeed / 8;
+            aaaaaa = true;
+
+
+        }
         change = 20f - 0.0001f * Mathf.Pow(level, 5);
         fixdtchange = ((int)change);
     }

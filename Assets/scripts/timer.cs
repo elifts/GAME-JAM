@@ -30,6 +30,16 @@ public class timer : MonoBehaviour
     public int goodluckme;
     public bool audioplayingfor11;
 
+    public Material mat1;
+    public Material mat2;
+    public Material mat3;
+    public Material mat4;
+    public Material mat5;
+    public Material mat6;
+    public Material mat7;
+
+    public AudioSource err;
+
     private void Awake()
     {
         bangchance = maxrot - rotation;
@@ -39,6 +49,14 @@ public class timer : MonoBehaviour
         StartCoroutine(noise());
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = 60;
+        mat1.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        mat2.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        mat3.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        mat4.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        mat5.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        mat6.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        mat7.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+        StartCoroutine(flash(mat1, 1));
     }
 
     void Update()
@@ -57,8 +75,8 @@ public class timer : MonoBehaviour
             transform.localRotation = Quaternion.Euler(0, 0, rotation);
         }
         bangchance = maxrot - rotation;
-        float t = Mathf.InverseLerp(0, 244, bangchance);
-        float mappedValue = Mathf.Lerp(120, 0, t);
+        float t = Mathf.InverseLerp(0, 180, bangchance);
+        float mappedValue = Mathf.Lerp(100, 0, t);
         bangchance2 = (int)mappedValue;
         if (level == 11)
         {
@@ -72,7 +90,8 @@ public class timer : MonoBehaviour
         {
             if (audioplayingfor11)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+                err.Play();
+                StartCoroutine(enadjwd());
             }
             main.clip = mainaudios[goodluckme];
             main.Play();
@@ -82,7 +101,11 @@ public class timer : MonoBehaviour
             }
         }
     }
-
+    IEnumerator enadjwd()
+    {
+        yield return new WaitForSeconds(2);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
     public void increaseLvl()
     {
         level++;
@@ -91,8 +114,52 @@ public class timer : MonoBehaviour
         {
             winner.SetBool("open", true);
         }
+        
+        if (level == 3)
+        {
+            mat1.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+            StartCoroutine(flash(mat2, 3));
+        }
+        else if (level == 5)
+        {
+            mat2.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+            StartCoroutine(flash(mat3, 5));
+        }
+        else if (level == 7)
+        {
+            mat3.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+            StartCoroutine(flash(mat4, 7));
+        }
+        else if (level == 8)
+        {
+            mat4.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+            StartCoroutine(flash(mat5, 9));
+            StartCoroutine(flash(mat6, 9));
+        }
+        else if (level == 9)
+        {
+            StartCoroutine(flash(mat5, 9));
+            StartCoroutine(flash(mat6, 9));
+        }
+        else if (level == 10)
+        {
+            mat6.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+            mat5.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+        }
     }
-
+    IEnumerator flash(Material mat, int levels)
+    {
+        while(level == levels)
+        {
+            mat.SetColor("_EmissionColor", new Vector4(0, 0, 0, 0));
+            yield return new WaitForSeconds(1);
+            mat.SetColor("_EmissionColor", new Vector4(0.7490196078f, 0.207843137255f, 0, 0) * 3.48854f);
+            yield return new WaitForSeconds(1);
+        }
+       
+        
+        
+    }
     public void lightons()
     {
         if(level > 10)
