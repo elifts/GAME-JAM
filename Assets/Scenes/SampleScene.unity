@@ -61873,6 +61873,7 @@ GameObject:
   - component: {fileID: 1483749557}
   - component: {fileID: 1483749559}
   - component: {fileID: 1483749558}
+  - component: {fileID: 1483749560}
   m_Layer: 0
   m_Name: Pipe05
   m_TagString: Untagged
@@ -61949,6 +61950,28 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1483749556}
   m_Mesh: {fileID: 2534964839176971238, guid: f60529fc277c83f408b5295918931adb, type: 3}
+--- !u!114 &1483749560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1483749556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21599c22ccb3b64a837a46ff5e15945, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quits:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: c9f61896-9b96-4047-b63f-93ea20bc59c9
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &1485520462
 GameObject:
   m_ObjectHideFlags: 0

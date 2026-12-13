@@ -6121,6 +6121,12 @@ MonoBehaviour:
   level: 0
   change: 0
   fixdtchange: 0
+  waterlvl: 0
+  death: 0
+  deathsce:
+    m_Handle: 0
+  error: {fileID: 0}
+  aaaaaa: 0
 --- !u!4 &368747915
 Transform:
   m_ObjectHideFlags: 0
@@ -20527,6 +20533,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 795550c66ebb7564fbb42c52d7ccac93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  a2: 0
+  fog: 0
+  water: {fileID: 0}
+  mats: {fileID: 0}
+  audios: {fileID: 0}
 --- !u!1 &1176074530
 GameObject:
   m_ObjectHideFlags: 0
@@ -25639,6 +25650,7 @@ GameObject:
   - component: {fileID: 1422596147}
   - component: {fileID: 1422596146}
   - component: {fileID: 1422596145}
+  - component: {fileID: 1422596148}
   m_Layer: 0
   m_Name: Spot Light (5)
   m_TagString: Untagged
@@ -25749,6 +25761,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 180, y: -60, z: 0}
+--- !u!114 &1422596148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422596144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21599c22ccb3b64a837a46ff5e15945, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quits:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: ddb30780-5ae1-4aac-a27d-a0462fd69f0e
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &1426198844
 GameObject:
   m_ObjectHideFlags: 0
@@ -33246,6 +33280,7 @@ MonoBehaviour:
   RotateSpeed: 12.51
   speed: 4
   M_Look: {x: 0, y: 0}
+  walk: 0
 --- !u!1 &1678054653
 GameObject:
   m_ObjectHideFlags: 0

@@ -76,5 +76,7 @@ public class ending : MonoBehaviour
         video.Play();
         yield return new WaitForSeconds(2f);
         viddeo.transform.rotation = Quaternion.Euler(0, 179.939f, 0);
+        yield return new WaitForSeconds(5f);
+        Application.Quit();
     }
 }

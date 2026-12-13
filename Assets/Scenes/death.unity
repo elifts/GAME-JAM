@@ -335,6 +335,7 @@ GameObject:
   - component: {fileID: 911664147}
   - component: {fileID: 911664146}
   - component: {fileID: 911664151}
+  - component: {fileID: 911664152}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -579,6 +580,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &911664152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911664145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d21599c22ccb3b64a837a46ff5e15945, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quits:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 9784d5f6-8c24-4ccd-975a-b1648bceb800
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1 &1379577504 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3813645551511172378, guid: e80e1b14e12da234586d13dd942c6992, type: 3}
