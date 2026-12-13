@@ -91,13 +91,13 @@ public class destruction : MonoBehaviour
         while (true)
         {
             randoms = Random.Range(1, fixdtchange);
-            randomss = Random.Range(0, 2);
+            randomss = Random.Range(0, 3);
             randomsss = Random.Range(0, 4);
 
             yield return new WaitForSeconds(1);
             if(randoms == 1)
             {
-                if (randomss == 0 && !pipe[randomsss].isPlaying)
+                if (randomss == 0 && !pipe[randomsss].isPlaying || randomss == 1 && !pipe[randomsss].isPlaying)
                 {
                     pipe[randomsss].Play();
                     PipeAudio[randomsss].Play();
