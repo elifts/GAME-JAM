@@ -11077,7 +11077,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -22333,7 +22333,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -25669,7 +25669,7 @@ GameObject:
   - component: {fileID: 520605159}
   - component: {fileID: 520605158}
   - component: {fileID: 520605161}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Plane (1)wadawdawd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36435,7 +36435,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -48841,7 +48841,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -66807,7 +66807,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -75913,7 +75913,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -80867,7 +80867,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -88436,7 +88436,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.647
       inSlope: 0
       outSlope: 0
       tangentMode: 0
