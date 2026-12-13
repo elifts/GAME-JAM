@@ -23,7 +23,7 @@ public class clockpuzzel : MonoBehaviour
 
     public void bighand()
     {
-        bighands = bighands + 5;
+        bighands = bighands + 10;
         if(bighands >= 120)
         {
             bighands = 0;
@@ -40,7 +40,7 @@ public class clockpuzzel : MonoBehaviour
 
     public void smolhand()
     {
-        smolhands = smolhands + 5;
+        smolhands = smolhands + 10;
         if (smolhands >= 120)
         {
             smolhands = 0;
