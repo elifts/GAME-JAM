@@ -7,7 +7,7 @@ public class quit : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        quits = InputSystem.actions.FindAction("Next");
+        quits = InputSystem.actions.FindAction("Quit");
     }
 
     // Update is called once per frame
