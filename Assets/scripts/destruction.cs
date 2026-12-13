@@ -62,7 +62,7 @@ public class destruction : MonoBehaviour
         }
         if (waterss.transform.position.y > waterlvl)
         {
-            speed = speed - fillspeed / 4;
+            speed = speed - fillspeed / 2;
         }
         waterss.transform.position = new Vector3(0, speed, 0) + waterss.transform.position;
         if (waterss.transform.position.y > death-.05f)
