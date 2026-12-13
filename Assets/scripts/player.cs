@@ -131,6 +131,7 @@ public class player : MonoBehaviour
         {
             clicking = true;
             holding = "Bucket"; //why did i do this     i understand now
+            fullbucket = false;
             
         } 
         else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "WATERPUZZEL 1" && !clicking && fullbucket)
