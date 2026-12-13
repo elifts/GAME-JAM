@@ -43,7 +43,7 @@ public class timer : MonoBehaviour
 
     void Update()
     {
-        rotation -= 0.002f;
+        rotation -= 0.004f;
 
         rotation = Mathf.Clamp(rotation, -35f, maxrot);
 
