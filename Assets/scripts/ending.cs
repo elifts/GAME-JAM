@@ -28,6 +28,12 @@ public class ending : MonoBehaviour
     private void Awake()
     {
         M_LookAction = InputSystem.actions.FindAction("Look");
+        clickAT = InputSystem.actions.FindAction("Attack");
+
+        M_LookAction.Enable();
+        clickAT.Enable();
+
+
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         
         effects.SetFloat("_DitherSpread", 0f);
@@ -43,7 +49,7 @@ public class ending : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        clickAT = InputSystem.actions.FindAction("Attack");
+        
         M_Look = M_LookAction.ReadValue<Vector2>();
         this.transform.position = this.transform.position + new Vector3(-M_Look.x * RotateSpeed, M_Look.y * RotateSpeed, 0);
         float aaa = Mathf.Clamp(this.transform.position.x, 23.8f, 32.3f);

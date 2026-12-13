@@ -24,6 +24,7 @@ public class destruction : MonoBehaviour
     public int level;
     public float change;
     public int fixdtchange;
+    public float waterlvl;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,10 +51,16 @@ public class destruction : MonoBehaviour
         {
             if (water[i].isPlaying)
             {
-                speed = speed + fillspeed;
+                speed = speed + fillspeed * 1.5f;
             }
         }
+        if (waterss.transform.position.y > waterlvl)
+        {
+            speed = speed - fillspeed / 4;
+        }
         waterss.transform.position = new Vector3(0, speed, 0) + waterss.transform.position;
+        
+        
         level = sctiptforlvl.level;
         change = 20f - 0.0001f * Mathf.Pow(level, 5);
         fixdtchange = ((int)change);
