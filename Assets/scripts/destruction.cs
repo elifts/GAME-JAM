@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class destruction : MonoBehaviour
 {
@@ -25,6 +26,9 @@ public class destruction : MonoBehaviour
     public float change;
     public int fixdtchange;
     public float waterlvl;
+    public float death;
+    public Scene deathsce;
+    public AudioSource error;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -59,7 +63,14 @@ public class destruction : MonoBehaviour
             speed = speed - fillspeed / 4;
         }
         waterss.transform.position = new Vector3(0, speed, 0) + waterss.transform.position;
-        
+        if (waterss.transform.position.y > death-.05f)
+        {
+            error.Play();
+        }
+        if (waterss.transform.position.y > death)
+        {
+            SceneManager.LoadScene(4);
+        }
         
         level = sctiptforlvl.level;
         change = 20f - 0.0001f * Mathf.Pow(level, 5);

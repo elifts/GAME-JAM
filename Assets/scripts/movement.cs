@@ -19,6 +19,8 @@ public class movement : MonoBehaviour
     private Vector2 M_Move;
     public Vector2 M_Look;
 
+    public bool walk;
+
     private void OnEnable()
     {
         InputActions.FindActionMap("Player").Enable();
@@ -49,7 +51,11 @@ public class movement : MonoBehaviour
     {
         walking();
         rotating();
-        rigid.linearVelocity = new Vector3(0, 0, 0);
+        if (!walk)
+        {
+            rigid.linearVelocity = new Vector3(0, 0, 0);
+        }
+        
         
     }
 
