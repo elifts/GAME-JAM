@@ -214,7 +214,7 @@ public class player : MonoBehaviour
             adawdawds.Stop();
             
         }
-        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "FIX2" && !clicking && holding == "Bucket")
+        else if (clickAT.IsPressed() && HitInfo.collider.gameObject.name == "FIX2" && !clicking && holding == "Bucket" || clickAT.IsPressed() && HitInfo.collider.gameObject.name == "Plane (1)wadawdawd" && !clicking && holding == "Bucket")
         {
             fullbucket = true;
             bukets.SetActive(true);
